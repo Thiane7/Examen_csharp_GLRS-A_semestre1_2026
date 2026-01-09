@@ -1,0 +1,63 @@
+@model IEnumerable<examen.Models.Inscription>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Liste des Inscriptions</h2>
+        <a asp-action="Create" class="btn btn-success">+ Nouvelle Inscription</a>
+    </div>
+
+    <form method="get" asp-action="ListByClasse" class="row g-3 mb-4 card p-3 flex-row align-items-end shadow-sm">
+        <div class="col-auto">
+            <label class="form-label fw-bold">Filtrer par Classe</label>
+            <select name="codeClasse" class="form-select" asp-items="ViewBag.Classes">
+                <option value="">-- Toutes les classes --</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Rechercher</button>
+        </div>
+    </form>
+
+    <table class="table table-hover border shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Matricule</th> 
+                <th>Nom & Prénom</th> 
+                <th>Classe</th> 
+                <th>Date</th> 
+                <th>Montant</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (!Model.Any()) {
+                <tr>
+                    <td colspan="5" class="text-center">Aucune inscription trouvée.</td>
+                </tr>
+            } else {
+                @foreach (var item in Model) {
+                    <tr>
+                        <td>@item.EtudiantMatricule</td>
+                        <td>@item.Etudiant.Nom @item.Etudiant.Prenom</td>
+                        <td>@item.Classe.Libelle</td>
+                        <td>@item.Date.ToString("dd/MM/yyyy")</td>
+                        <td>@item.Montant.ToString("N0") FCFA</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+    @if (ViewBag.TotalPages > 1) {
+        <nav aria-label="Page navigation">
+            <ul class="pagination justify-content-center">
+                @for (int i = 1; i <= ViewBag.TotalPages; i++) {
+                    <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                        <a class="page-link" asp-action="ListByClasse" 
+                           asp-route-page="@i" 
+                           asp-route-codeClasse="@ViewBag.SelectedClasse">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</div>

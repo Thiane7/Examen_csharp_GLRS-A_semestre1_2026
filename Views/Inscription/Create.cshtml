@@ -1,0 +1,47 @@
+@model examen.Models.Inscription
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Réaliser une Inscription</h2>
+        <a asp-action="ListByClasse" class="btn btn-outline-primary">Afficher la liste des inscriptions</a>
+    </div>
+
+    <form asp-action="Create" method="post" class="card p-4 shadow-sm border-0 bg-light">
+        <div class="mb-3">
+            <label class="form-label fw-bold">Étudiant</label>
+            <select asp-for="EtudiantMatricule" class="form-select" asp-items="ViewBag.Etudiants">
+                <option value="">-- Sélectionner l'étudiant --</option>
+            </select>
+            <span asp-validation-for="EtudiantMatricule" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Classe</label>
+            <select asp-for="ClasseCode" class="form-select" asp-items="ViewBag.Classes">
+                <option value="">-- Sélectionner la classe --</option>
+            </select>
+            <span asp-validation-for="ClasseCode" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Année Scolaire (En cours)</label>
+            <select asp-for="AnneeScolaireCode" class="form-select" asp-items="ViewBag.Annees">
+                <option value="">-- Sélectionner l'année --</option>
+            </select>
+            <span asp-validation-for="AnneeScolaireCode" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Montant de l'inscription</label>
+            <div class="input-group">
+                <input asp-for="Montant" class="form-control" type="number" step="500" />
+                <span class="input-group-text">FCFA</span>
+            </div>
+            <span asp-validation-for="Montant" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success btn-lg w-100 shadow-sm">
+            <i class="bi bi-check-circle"></i> Valider l'enregistrement
+        </button>
+    </form>
+</div>
